@@ -32,26 +32,18 @@ jobs:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
+      - name: Deploy with Terraform Static
+        uses: woragis/terraform-static@1
+        with:
+          project-name: ${{ vars.project_name }}
+          project-type: ${{ vars.project_type }}
+          terraform-dir: './terraform' # Path to the Terraform directory
+          domain: ${{ vars.DOMAIN_NAME }}
+          subdomain: ${{ vars.SUBDOMAIN }}
+          s3-bucket-name: ${{ VARS.BUCKET_NAME }}
+          environment: 'prod'
 
-      - name: 🧱 Terraform Init
-        run: terraform init
-
-      - name: 🔍 Terraform Validate
-        run: terraform validate
-
-      - name: 📐 Terraform Plan
+      - name: Output S3 Bucket and Website Endpoint
         run: |
-          terraform plan -out=tfplan \
-          -var="aws_region=${{ vars.AWS_REGION }}" \
-          -var="domain_name=${{ vars.DOMAIN_NAME }}" \
-          -var="subdomain=${{ vars.SUBDOMAIN }}" \
-          -var="bucket_name=${{ vars.BUCKET_NAME }}" \
-          -var='tags={"Name"="${{ vars.PROJECT_NAME }}", "ManagedBy"="Terraform", "Project"="ReactApp"}'
-
-      - name: 🚀 Terraform Apply
-        run: terraform apply -auto-approve tfplan
-
-      # Cleanup step if any step fails
-      - name: 💥 Terraform Destroy (if any previous step fails)
-        if: failure() # Only run if previous steps fail
-        run: terraform destroy -auto-approve
+          echo "S3 Bucket Name: ${{ steps.deploy.outputs.s3_bucket_name }}"
+          echo "Website Endpoint: ${{ steps.deploy.outputs.website_endpoint }}"
