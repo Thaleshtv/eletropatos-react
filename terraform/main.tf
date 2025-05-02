@@ -6,7 +6,7 @@ module "static_site" {
   aws_region   = var.aws_region
   domain_name  = var.domain_name
   subdomain    = var.subdomain
-  bucket_name  = var.bucket_name != "null" ? var.bucket_name : "${var.project_name}-${var.environment}-s3"  # Default bucket name if null
+  bucket_name  = var.bucket_name != "null" ? var.bucket_name : "${var.project_name}-s3"  # Default bucket name if null
   create_zone  = var.create_zone
   tags         = var.tags
 }
