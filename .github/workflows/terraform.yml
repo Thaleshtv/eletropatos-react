@@ -33,7 +33,7 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: us-east-1
       - name: Deploy with Terraform Static
-        uses: woragis/terraform-static@1
+        uses: woragis/terraform-static@v1
         with:
           project-name: ${{ vars.project_name }}
           project-type: ${{ vars.project_type }}
