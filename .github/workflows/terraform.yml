@@ -35,8 +35,8 @@ jobs:
       - name: Deploy with Terraform Static
         uses: woragis/terraform-static@v1
         with:
-          project-name: ${{ vars.project_name }}
-          project-type: ${{ vars.project_type }}
+          project-name: ${{ vars.PROJECT_NAME }}
+          project-type: ${{ vars.PROJECT_TYPE }}
           terraform-dir: './terraform' # Path to the Terraform directory
           aws-region: ${{ vars.AWS_REGION }}
           domain-name: ${{ vars.DOMAIN_NAME }}
