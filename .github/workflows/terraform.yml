@@ -38,10 +38,12 @@ jobs:
           project-name: ${{ vars.project_name }}
           project-type: ${{ vars.project_type }}
           terraform-dir: './terraform' # Path to the Terraform directory
-          domain: ${{ vars.DOMAIN_NAME }}
+          aws-region: ${{ vars.AWS_REGION }}
+          domain-name: ${{ vars.DOMAIN_NAME }}
           subdomain: ${{ vars.SUBDOMAIN }}
-          s3-bucket-name: ${{ VARS.BUCKET_NAME }}
+          bucket-name: ${{ VARS.BUCKET_NAME }}
           environment: 'prod'
+          create-zone: 'false'
 
       - name: Output S3 Bucket and Website Endpoint
         run: |
