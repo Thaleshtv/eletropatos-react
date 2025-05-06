@@ -303,7 +303,7 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
                       {/* Horários de Sábado */}
                       <div>
                         <h4 className="text-sm font-medium text-gray-700 mb-2">
-                          Sábado
+                          Sábado e Domingo
                         </h4>
                         <div className="grid grid-cols-2 gap-4">
                           <div>
@@ -371,7 +371,9 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
                     className="flex justify-between items-center p-4 border border-gray-200 rounded-lg"
                   >
                     <h3 className="text-lg font-medium text-gray-800">
-                      {service.service}
+                      {selectedPlatform.plataforma === 'MONDIAL'
+                        ? `${service.service} - ${service.description}`
+                        : service.service}
                     </h3>
                     <label className="switch">
                       <input
@@ -447,21 +449,25 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
             )
           }}
           city={props.citySelectedForConfig}
-          onCreateNeighborhood={(city, neighborhood, value) => {
+          onCreateZone={(city, zone, value) => {
+            // Alterado de onCreateNeighborhood para onCreateZone
             if (!selectedPlatform) return
-            props.handleCreateNeighborhood(
+            props.handleCreateZone(
+              // Alterado para handleCreateZone
               selectedPlatform?.plataforma,
               city,
-              neighborhood,
+              zone,
               value
             )
           }}
-          onToggleNeighborhoodStatus={(city, neighborhood, value) => {
+          onToggleZoneStatus={(city, zone, value) => {
+            // Alterado de onToggleNeighborhoodStatus para onToggleZoneStatus
             if (!selectedPlatform) return
-            props.handleUpdateStatusNeighborhood(
+            props.handleUpdateStatusZone(
+              // Alterado para handleUpdateStatusZone
               selectedPlatform?.plataforma,
               city,
-              neighborhood,
+              zone,
               value
             )
           }}
@@ -470,7 +476,6 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
           }}
           onChangeEmergency={(value) => {
             if (!selectedPlatform || !props.citySelectedForConfig) return
-
             props.handleUpdateStatusEmergency(
               selectedPlatform?.plataforma,
               props.citySelectedForConfig.city,

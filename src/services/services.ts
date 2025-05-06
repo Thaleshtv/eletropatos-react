@@ -1,4 +1,4 @@
-import { Plataforma } from '@/types/servicesType'
+import { Plataforma } from '../types/servicesType'
 import api from './api'
 import { AxiosError } from 'axios'
 
@@ -381,6 +381,99 @@ export const Services = {
           message:
             error.response?.data?.message ||
             'Erro ao atualizar horário da cidade',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
+  },
+
+  toggleZoneStatus: async (
+    plataforma: string,
+    cityName: string,
+    zoneName: string,
+    activeStatus: boolean
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.put(`/update-zone-status`, {
+        plataforma,
+        cityName,
+        zoneName,
+        activeStatus
+      })
+
+      if (response.status === 200) {
+        return {
+          status: 200,
+          message: activeStatus
+            ? 'Zona ativada com sucesso'
+            : 'Zona desativada com sucesso',
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao alterar status da zona',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message:
+            error.response?.data?.message || 'Erro ao alterar status da zona',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
+  },
+
+  createZone: async (
+    plataforma: string,
+    cityName: string,
+    zoneName: string,
+    isActive: boolean
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.post(`/zone`, {
+        plataforma,
+        cityName,
+        zoneName,
+        isActive
+      })
+
+      if (response.status === 201) {
+        return {
+          status: 201,
+          message: `Zona criada com sucesso (${
+            isActive ? 'ativa' : 'inativa'
+          })`,
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao criar zona',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message: error.response?.data?.message || 'Erro ao criar zona',
           data: null
         }
       } else {

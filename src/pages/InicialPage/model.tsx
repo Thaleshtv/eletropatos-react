@@ -3,8 +3,8 @@ import { Services } from '@/services/services'
 import { City, Plataforma } from '@/types/servicesType'
 import { setLoading } from '@/store/loading/actions'
 import { showToast } from '@/store/toast/actions'
-import { logout } from '@/store/user/actions'
 import { useUser } from '@/store/user/hooks'
+import { logout } from '@/store/user/actions'
 
 export const useInicialPage = () => {
   const [services, setServices] = useState<Plataforma[]>([])
@@ -52,17 +52,18 @@ export const useInicialPage = () => {
     }
   }
 
-  const handleUpdateStatusNeighborhood = async (
+  // Função para atualizar status de uma zona
+  const handleUpdateStatusZone = async (
     plataforma: string,
     cityName: string,
-    neighborhoodName: string,
+    zoneName: string,
     value: boolean
   ) => {
     setLoading(true)
-    const response = await Services.toggleNeighborhoodStatus(
+    const response = await Services.toggleZoneStatus(
       plataforma,
       cityName,
-      neighborhoodName,
+      zoneName,
       value
     )
     setLoading(false)
@@ -73,17 +74,18 @@ export const useInicialPage = () => {
     }
   }
 
-  const handleCreateNeighborhood = async (
+  // Função para criar uma nova zona
+  const handleCreateZone = async (
     plataforma: string,
     cityName: string,
-    neighborhoodName: string,
+    zoneName: string,
     value: boolean
   ) => {
     setLoading(true)
-    const response = await Services.createNeighborhood(
+    const response = await Services.createZone(
       plataforma,
       cityName,
-      neighborhoodName,
+      zoneName,
       value
     )
     setLoading(false)
@@ -211,7 +213,7 @@ export const useInicialPage = () => {
     citySelectedForConfig,
     handleUpdateStatusEmergency,
     handleUpdateTimeEmergencyCity,
-    handleUpdateStatusNeighborhood,
-    handleCreateNeighborhood
+    handleUpdateStatusZone, // Adicionado
+    handleCreateZone // Adicionado
   }
 }
