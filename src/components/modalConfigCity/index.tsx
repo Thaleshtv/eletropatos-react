@@ -140,120 +140,112 @@ const CityModal = ({
             </div>
           </div>
           {/* Coluna da Direita - Gerenciamento de Zonas */}
-          {city.city === 'SAO PAULO' ||
-            (city.city === 'SÃO PAULO' && (
-              <div className="space-y-6">
-                {/* Seção: Gerenciar Zonas Existentes */}
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
-                    Gerenciar Zonas
-                  </h4>
+          {(city.city === 'SAO PAULO' || city.city === 'SÃO PAULO') && (
+            <div className="space-y-6">
+              {/* Seção: Gerenciar Zonas Existentes */}
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
+                  Gerenciar Zonas
+                </h4>
 
-                  <Autocomplete
-                    options={filteredZones || []}
-                    getOptionLabel={(option) => option.name}
-                    value={selectedZone}
-                    onChange={(_, newValue) => {
-                      setSelectedZone(newValue)
-                      setSearchZone(newValue ? newValue.name : '')
-                    }}
-                    inputValue={searchZone}
-                    onInputChange={(_, newInputValue) =>
-                      setSearchZone(newInputValue)
-                    }
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Pesquisar Zona"
-                        variant="outlined"
-                        fullWidth
-                        size="small"
-                      />
-                    )}
-                  />
-
-                  {selectedZone && (
-                    <button
-                      onClick={() =>
-                        handleToggleZoneStatus(
-                          selectedZone,
-                          !selectedZone.active
-                        )
-                      }
-                      className="w-full mt-4 py-2 px-4 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors cursor-pointer"
-                    >
-                      {selectedZone.active ? 'Desativar' : 'Reativar'} Zona
-                      Selecionada
-                    </button>
-                  )}
-                </div>
-
-                {/* Seção: Adicionar Nova Zona */}
-                <div className="bg-gray-50 p-4 rounded-lg">
-                  <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
-                    Adicionar Nova Zona
-                  </h4>
-
-                  <div className="flex gap-4 mb-4">
+                <Autocomplete
+                  options={filteredZones || []}
+                  getOptionLabel={(option) => option.name}
+                  value={selectedZone}
+                  onChange={(_, newValue) => {
+                    setSelectedZone(newValue)
+                    setSearchZone(newValue ? newValue.name : '')
+                  }}
+                  inputValue={searchZone}
+                  onInputChange={(_, newInputValue) =>
+                    setSearchZone(newInputValue)
+                  }
+                  renderInput={(params) => (
                     <TextField
-                      fullWidth
+                      {...params}
+                      label="Pesquisar Zona"
                       variant="outlined"
-                      label="Nome da Zona"
-                      value={newZoneName}
-                      onChange={(e) => setNewZoneName(e.target.value)}
+                      fullWidth
                       size="small"
                     />
-                    <Select
-                      value={newZoneStatus}
-                      onChange={(e: SelectChangeEvent) =>
-                        setNewZoneStatus(
-                          e.target.value as 'active' | 'inactive'
-                        )
-                      }
-                      className="min-w-[120px]"
-                      size="small"
-                    >
-                      <MenuItem value="active">Ativo</MenuItem>
-                      <MenuItem value="inactive">Inativo</MenuItem>
-                    </Select>
-                  </div>
+                  )}
+                />
 
+                {selectedZone && (
                   <button
-                    onClick={handleCreateZone}
-                    className="w-full py-2 px-4 bg-gray-900 text-white rounded-md hover:bg-gray-800 transition-colors cursor-pointer"
+                    onClick={() =>
+                      handleToggleZoneStatus(selectedZone, !selectedZone.active)
+                    }
+                    className="w-full mt-4 py-2 px-4 bg-gray-900 text-white rounded-md hover:bg-gray-700 transition-colors cursor-pointer"
                   >
-                    Criar Nova Zona
+                    {selectedZone.active ? 'Desativar' : 'Reativar'} Zona
+                    Selecionada
                   </button>
-                </div>
-
-                {/* Seção: Zonas Inativas */}
-                {inactiveZones?.length > 0 && (
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
-                      Zonas Desativadas
-                    </h4>
-                    <div className="space-y-2">
-                      {inactiveZones.map((z, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center justify-between p-2 bg-white rounded-md"
-                        >
-                          <span className="text-sm text-gray-600">
-                            {z.name}
-                          </span>
-                          <button
-                            onClick={() => handleToggleZoneStatus(z, true)}
-                            className="text-blue-600 hover:text-blue-800 text-sm cursor-pointer"
-                          >
-                            Reativar
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 )}
               </div>
-            ))}
+
+              {/* Seção: Adicionar Nova Zona */}
+              <div className="bg-gray-50 p-4 rounded-lg">
+                <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
+                  Adicionar Nova Zona
+                </h4>
+
+                <div className="flex gap-4 mb-4">
+                  <TextField
+                    fullWidth
+                    variant="outlined"
+                    label="Nome da Zona"
+                    value={newZoneName}
+                    onChange={(e) => setNewZoneName(e.target.value)}
+                    size="small"
+                  />
+                  <Select
+                    value={newZoneStatus}
+                    onChange={(e: SelectChangeEvent) =>
+                      setNewZoneStatus(e.target.value as 'active' | 'inactive')
+                    }
+                    className="min-w-[120px]"
+                    size="small"
+                  >
+                    <MenuItem value="active">Ativo</MenuItem>
+                    <MenuItem value="inactive">Inativo</MenuItem>
+                  </Select>
+                </div>
+
+                <button
+                  onClick={handleCreateZone}
+                  className="w-full py-2 px-4 bg-gray-900 text-white rounded-md hover:bg-gray-800 transition-colors cursor-pointer"
+                >
+                  Criar Nova Zona
+                </button>
+              </div>
+
+              {/* Seção: Zonas Inativas */}
+              {inactiveZones?.length > 0 && (
+                <div className="bg-gray-50 p-4 rounded-lg">
+                  <h4 className="text-sm font-semibold text-gray-900 uppercase mb-4">
+                    Zonas Desativadas
+                  </h4>
+                  <div className="space-y-2">
+                    {inactiveZones.map((z, i) => (
+                      <div
+                        key={i}
+                        className="flex items-center justify-between p-2 bg-white rounded-md"
+                      >
+                        <span className="text-sm text-gray-600">{z.name}</span>
+                        <button
+                          onClick={() => handleToggleZoneStatus(z, true)}
+                          className="text-blue-600 hover:text-blue-800 text-sm cursor-pointer"
+                        >
+                          Reativar
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Footer */}
