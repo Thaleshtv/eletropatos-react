@@ -14,6 +14,8 @@ import notro from '@/assets/notro.png'
 import { Plataforma } from '@/types/servicesType'
 import { IconButton } from '@mui/material'
 import CityModal from '@/components/modalConfigCity'
+import { ModalConfigBlockedServices } from '@/components/modalConfigBlockedServices'
+import { ModalConfigHolidays } from '@/components/modalConfigHolidays'
 
 export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
   const [selectedPlatform, setSelectedPlatform] = useState<Plataforma | null>(
@@ -21,6 +23,9 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
   )
   const [searchCity, setSearchCity] = useState('')
   const [searchService, setSearchService] = useState('')
+  const [showModal, setShowModal] = useState<boolean>(false)
+  const [showBlockedServicesModal, setShowBlockedServicesModal] =
+    useState<boolean>(false)
 
   useEffect(() => {
     if (selectedPlatform) {
@@ -177,23 +182,44 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
               <ChevronLeftIcon className="w-5 h-5 mr-2" />
               Voltar
             </button>
-            <div className="flex justify-between items-center mb-8">
-              <h1 className="text-4xl font-bold text-gray-900">
-                {selectedPlatform.plataforma}
-              </h1>
-              <button
-                onClick={() =>
-                  props.handleUpdateAllStatusCity(
-                    selectedPlatform.plataforma,
-                    !selectedPlatform.cities.every((city) => city.active)
-                  )
-                }
-                className="px-4 py-2 bg-gray-600 text-white text-sm rounded-lg hover:bg-gray-700 transition"
-              >
-                {selectedPlatform.cities.every((city) => city.active)
-                  ? 'Desativar todas as cidades'
-                  : 'Ativar todas as cidades'}
-              </button>
+            <div className="mb-8">
+              <div className="flex justify-between items-center mb-4">
+                <h1 className="text-4xl font-bold text-gray-900">
+                  {selectedPlatform.plataforma}
+                </h1>
+                <button
+                  onClick={() =>
+                    props.handleUpdateAllStatusCity(
+                      selectedPlatform.plataforma,
+                      !selectedPlatform.cities.every((city) => city.active)
+                    )
+                  }
+                  className="px-4 py-2 bg-gray-600 text-white text-sm rounded-lg hover:bg-gray-700 transition"
+                >
+                  {selectedPlatform.cities.every((city) => city.active)
+                    ? 'Desativar todas as cidades'
+                    : 'Ativar todas as cidades'}
+                </button>
+              </div>
+
+              <div className="flex space-x-3">
+                <button
+                  onClick={() => {
+                    setShowModal(true)
+                  }}
+                  className="px-4 py-2 bg-gray-200 text-gray-800 text-sm rounded-lg border border-gray-300 hover:bg-gray-300 transition"
+                >
+                  Configurar Feriados
+                </button>
+                <button
+                  onClick={() => {
+                    setShowBlockedServicesModal(true)
+                  }}
+                  className="px-4 py-2 text-gray-700 text-sm rounded-lg border border-gray-400 hover:bg-gray-100 transition"
+                >
+                  Bloquear atendimentos
+                </button>
+              </div>
             </div>
             {/* Cidades Atendidas */}
             <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200 mb-8">
@@ -482,6 +508,42 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
               value
             )
           }}
+        />
+      )}
+      {showBlockedServicesModal && (
+        <ModalConfigBlockedServices
+          blockedServices={selectedPlatform?.servicos_bloqueados || []}
+          onAddBlockedService={(data) => {
+            if (!selectedPlatform) return
+            props.handleCreateBlokedService(selectedPlatform?.plataforma, data)
+          }}
+          onRemoveBlockedService={(data) => {
+            if (!selectedPlatform) return
+            props.handleRemoveBlokedService(selectedPlatform?.plataforma, data)
+          }}
+          onClose={() => setShowBlockedServicesModal(false)}
+        />
+      )}
+      {showModal && (
+        <ModalConfigHolidays
+          holidays={selectedPlatform?.feriados || []}
+          onAddHoliday={(data) => {
+            if (!selectedPlatform) return
+            props.handleCreateHoliday(
+              selectedPlatform?.plataforma,
+              data.nome,
+              data.data
+            )
+          }}
+          onRemoveHoliday={(data) => {
+            if (!selectedPlatform) return
+            props.handleRemoveHoliday(
+              selectedPlatform?.plataforma,
+              data.nome,
+              data.data
+            )
+          }}
+          onClose={() => setShowModal(false)}
         />
       )}
     </div>

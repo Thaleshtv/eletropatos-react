@@ -484,5 +484,173 @@ export const Services = {
         }
       }
     }
+  },
+  createHoliday: async (
+    plataforma: string,
+
+    holidayName: string,
+    holidayDate: string
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.post(`/holiday`, {
+        plataforma,
+        holidayName,
+        holidayDate
+      })
+
+      if (response.status === 201) {
+        return {
+          status: 201,
+          message: 'Feriado criado com sucesso',
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao criar feriado',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message: error.response?.data?.message || 'Erro ao criar feriado',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
+  },
+  removeHoliday: async (
+    plataforma: string,
+    holidayName: string,
+    holidayDate: string
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.delete(`/holiday`, {
+        data: {
+          plataforma,
+          holidayName,
+          holidayDate
+        }
+      })
+
+      if (response.status === 200) {
+        return {
+          status: 200,
+          message: 'Feriado removido com sucesso',
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao remover feriado',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message: error.response?.data?.message || 'Erro ao remover feriado',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
+  },
+
+  createBlockService: async (
+    plataforma: string,
+    serviceNumber: string
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.post(`/blocked-services`, {
+        plataforma,
+        serviceNumber
+      })
+
+      if (response.status === 201) {
+        return {
+          status: 201,
+          message: 'Serviço bloqueado com sucesso',
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao bloquear serviço',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message: error.response?.data?.message || 'Erro ao bloquear serviço',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
+  },
+
+  removeBlockService: async (
+    plataforma: string,
+    serviceNumber: string
+  ): Promise<{ status: number; message: string; data?: any }> => {
+    try {
+      const response = await api.delete(`/blocked-services`, {
+        data: {
+          plataforma,
+          serviceNumber
+        }
+      })
+
+      if (response.status === 200) {
+        return {
+          status: 200,
+          message: 'Serviço desbloqueado com sucesso',
+          data: response.data
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro ao desbloquear serviço',
+          data: null
+        }
+      }
+    } catch (error) {
+      if (error instanceof AxiosError) {
+        return {
+          status: error.response?.status || 500,
+          message:
+            error.response?.data?.message || 'Erro ao desbloquear serviço',
+          data: null
+        }
+      } else {
+        return {
+          status: 500,
+          message: 'Erro desconhecido',
+          data: null
+        }
+      }
+    }
   }
 }

@@ -32,4 +32,11 @@ export interface Plataforma {
   plataforma: string
   cities: City[]
   services: Service[]
+  feriados: Holiday[]
+  servicos_bloqueados: string[]
+}
+
+export interface Holiday {
+  nome: string
+  data: string
 }

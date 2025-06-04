@@ -15,6 +15,92 @@ export const useInicialPage = () => {
     handleGetServices()
   }, [])
 
+  const handleCreateHoliday = async (
+    plataforma: string,
+    holidayName: string,
+    holidayDate: string
+  ) => {
+    setLoading(true)
+    const response = await Services.createHoliday(
+      plataforma,
+      holidayName,
+      holidayDate
+    )
+    setLoading(false)
+
+    if (response.status === 201) {
+      handleGetServices()
+      showToast('success', response.message)
+    }
+
+    if (response.status === 400) {
+      showToast('error', response.message)
+    }
+  }
+
+  const handleCreateBlokedService = async (
+    plataforma: string,
+    serviceNumber: string
+  ) => {
+    setLoading(true)
+    const response = await Services.createBlockService(
+      plataforma,
+      serviceNumber
+    )
+    setLoading(false)
+
+    if (response.status === 201) {
+      handleGetServices()
+      showToast('success', response.message)
+    }
+
+    if (response.status === 400) {
+      showToast('error', response.message)
+    }
+  }
+
+  const handleRemoveBlokedService = async (
+    plataforma: string,
+    serviceNumber: string
+  ) => {
+    setLoading(true)
+    const response = await Services.removeBlockService(
+      plataforma,
+      serviceNumber
+    )
+    setLoading(false)
+
+    if (response.status === 200) {
+      handleGetServices()
+      showToast('success', response.message)
+    }
+
+    if (response.status === 400) {
+      showToast('error', response.message)
+    }
+  }
+
+  const handleRemoveHoliday = async (
+    plataforma: string,
+    holidayName: string,
+    holidayDate: string
+  ) => {
+    setLoading(true)
+    const response = await Services.removeHoliday(
+      plataforma,
+      holidayName,
+      holidayDate
+    )
+    setLoading(false)
+    if (response.status === 200) {
+      handleGetServices()
+      showToast('success', response.message)
+    }
+    if (response.status === 400) {
+      showToast('error', response.message)
+    }
+  }
+
   const handleGetServices = async () => {
     setLoading(true)
     const response = await Services.getServices()
@@ -214,6 +300,10 @@ export const useInicialPage = () => {
     handleUpdateStatusEmergency,
     handleUpdateTimeEmergencyCity,
     handleUpdateStatusZone, // Adicionado
-    handleCreateZone // Adicionado
+    handleCreateZone,
+    handleCreateHoliday,
+    handleCreateBlokedService,
+    handleRemoveBlokedService,
+    handleRemoveHoliday
   }
 }
