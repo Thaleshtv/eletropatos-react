@@ -1,12 +1,12 @@
 {
-  "name": "brasilia-project-cat",
+  "name": "klava",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "deploy": "aws s3 sync dist s3://flay.lizardti.com --delete",
+    "deploy": "aws s3 sync dist s3://klava.lizardti.com --delete",
     "lint": "eslint .",
     "preview": "vite preview"
   },
