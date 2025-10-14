@@ -1,4 +1,4 @@
-import logo from '@/assets/logo_lizard.png' // ✅ Importação correta da logo
+import logo from '@/assets/logo.png' // ✅ Importação correta da logo
 import { useLogin } from './model'
 
 type LoginViewProps = ReturnType<typeof useLogin>

@@ -1,12 +1,12 @@
 {
-  "name": "klava-react",
+  "name": "js-react",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "deploy": "aws s3 sync dist s3://klava.lizardti.com --delete",
+    "deploy": "aws s3 sync dist s3://js.lizardti.com --delete",
     "lint": "eslint .",
     "preview": "vite preview"
   },

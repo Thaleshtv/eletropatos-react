@@ -6,7 +6,7 @@ import {
   ChevronLeftIcon,
   MagnifyingGlassIcon
 } from '@heroicons/react/24/outline'
-import logo from '@/assets/logo_lizard.png'
+import logo from '@/assets/logo.png'
 import aciona from '@/assets/unnamed.png'
 import mondial from '@/assets/mondial.png'
 import juvo from '@/assets/logo_nova.png'
