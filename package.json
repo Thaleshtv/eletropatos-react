@@ -1,12 +1,12 @@
 {
-  "name": "js-react",
+  "name": "santoseleme-react",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "deploy": "aws s3 sync dist s3://js.lizardti.com --delete",
+    "deploy": "aws s3 sync dist s3://santoseleme.lizardti.com --delete",
     "lint": "eslint .",
     "preview": "vite preview"
   },
