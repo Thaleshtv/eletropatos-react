@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "deploy": "aws s3 sync dist s3://santoseleme.lizardti.com --delete",
+    "deploy": "aws s3 sync dist s3://romeassist.lizardti.com --delete",
     "lint": "eslint .",
     "preview": "vite preview"
   },
