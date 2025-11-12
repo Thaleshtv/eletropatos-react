@@ -427,7 +427,11 @@ export const InicialPageView = (props: ReturnType<typeof useInicialPage>) => {
               </h2>
 
               <div className="flex flex-wrap justify-start gap-4">
-                {props.services.map((plataforma, index) => (
+                {props.services
+                  .filter((plataforma) =>
+                    plataforma.plataforma.toLowerCase().includes('conserta')
+                  )
+                  .map((plataforma, index) => (
                   <div
                     key={index}
                     className="flex flex-col items-center p-3 border border-gray-300 rounded-md shadow-md bg-white hover:shadow-lg transition duration-300 w-36"
